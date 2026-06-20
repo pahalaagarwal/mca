@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume & Cover Letter Generator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Resume & Cover Letter Generator
+    </h2>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label">
+                Resume PDF
+            </label>
+
+            <input
+                type="file"
+                class="form-control"
+                name="resume"
+                accept=".pdf"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Job Description
+            </label>
+
+            <textarea
+                class="form-control"
+                rows="10"
+                name="job_description"
+                required></textarea>
+        </div>
+
+        <button class="btn btn-primary">
+            Generate Documents
+        </button>
+
+    </form>
+
+    {% if improvements %}
+
+    <div class="alert alert-warning mt-4">
+
+        <h5>
+            Improvement Suggestions
+        </h5>
+
+        <pre style="white-space: pre-wrap;">
+{{ improvements }}
+        </pre>
+
+    </div>
+
+    {% endif %}
+
+    {% if result %}
+
+    <div class="mt-4">
+
+        <ul class="nav nav-tabs">
+
+            <li class="nav-item">
+                <button
+                    class="nav-link active"
+                    data-bs-toggle="tab"
+                    data-bs-target="#cover">
+                    Cover Letter
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button
+                    class="nav-link"
+                    data-bs-toggle="tab"
+                    data-bs-target="#email">
+                    HR Email
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button
+                    class="nav-link"
+                    data-bs-toggle="tab"
+                    data-bs-target="#linkedin">
+                    LinkedIn Message
+                </button>
+            </li>
+
+        </ul>
+
+        <div class="tab-content border p-3">
+
+            <div
+                class="tab-pane fade show active"
+                id="cover">
+
+                <pre style="white-space: pre-wrap;">
+{{ result.cover_letter }}
+                </pre>
+
+            </div>
+
+            <div
+                class="tab-pane fade"
+                id="email">
+
+                <pre style="white-space: pre-wrap;">
+{{ result.hr_email }}
+                </pre>
+
+            </div>
+
+            <div
+                class="tab-pane fade"
+                id="linkedin">
+
+                <pre style="white-space: pre-wrap;">
+{{ result.linkedin_message }}
+                </pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
